@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My 70-Day Study Mission</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#657089;--blue:#315efb;--line:#e4e8f1;--green:#13865c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#203a9b,#5577ff);color:#fff;padding:28px 18px 34px}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}
+h1{font-size:clamp(25px,5vw,38px);margin:0 0 8px}header p{margin:0;color:#e8edff}
+main{margin-top:-18px;padding-bottom:40px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 5px 20px #24345b0a}
+.stat strong{display:block;font-size:25px}.stat span,.muted{color:var(--muted);font-size:13px}
+.progress{height:10px;background:#e8ecf6;border-radius:20px;overflow:hidden;margin:12px 0 5px}.bar{height:100%;width:0;background:var(--blue);transition:width .2s}
+nav{display:flex;gap:8px;overflow:auto;margin:18px 0 12px;padding-bottom:3px}
+nav button,.btn{border:0;border-radius:10px;padding:10px 14px;background:#e8edff;color:#2447c8;font-weight:650;cursor:pointer;white-space:nowrap}
+nav button.active,.btn.primary{background:var(--blue);color:white}
+section{display:none}section.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}
+.subject{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}
+.subject-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.chapter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+label.chapter{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:7px;background:#f7f8fc;border-radius:8px}
+input[type=checkbox]{accent-color:var(--green);margin-top:2px}
+input[type=text],input[type=url],select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.resource{border:1px solid var(--line);padding:12px;border-radius:12px;margin:9px 0}
+.resource a{color:var(--blue);overflow-wrap:anywhere}.resource small{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+.note{background:#fff8e6;border:1px solid #f2dfaa;padding:12px;border-radius:12px;color:#735516;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:650px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.chapter-list{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🎯 My 70-Day Study Mission</h1><p>Small daily steps • Full syllabus target: before 10 March</p></div></header>
+<main class="wrap">
+<div class="stats">
+ <div class="card stat"><strong id="doneCount">0 / 132</strong><span>Chapters completed</span></div>
+ <div class="card stat"><strong id="percent">0%</strong><span>Overall progress</span></div>
+ <div class="card stat"><strong>70 days</strong><span>Roadmap duration</span></div>
+</div>
+<div class="card" style="margin-top:12px"><div class="row"><b>My syllabus progress</b><span id="remaining" class="muted" style="text-align:right">132 remaining</span></div><div class="progress"><div class="bar" id="bar"></div></div><small class="muted">Your progress is saved in this browser on this device.</small></div>
+<nav>
+<button class="active" data-tab="roadmap">Roadmap</button><button data-tab="chapters">Chapter tracker</button><button data-tab="papers">Model papers & PYQs</button><button data-tab="routine">Daily routine</button>
+</nav>
+<section id="roadmap" class="active">
+<div class="grid">
+<div class="card"><h2>Daily target</h2><p><b>Regular days:</b> 2 chapters per day.</p><p><b>8 Sundays:</b> 4 chapters per Sunday.</p><p class="muted">62 regular days × 2 + 8 Sundays × 4 = 156 study slots. This gives room for revision and difficult chapters while aiming to finish 132 chapters.</p></div>
+<div class="card"><h2>Weekly checkpoint</h2><p>At the end of each week, revise completed chapters and solve questions from the topics studied.</p><p class="muted">Keep model papers and PYQs for timed practice after the relevant syllabus is covered.</p></div>
+</div>
+<div class="note" style="margin-top:12px">Chapter names for 122 chapters are represented by subject and chapter number because the full chapter-name list was not available here. Ten extra slots are kept as “To add” until the missing chapter details are confirmed.</div>
+</section>
+<section id="chapters">
+<div class="card"><h2>Subject-wise chapter tracker</h2><p class="muted">Tick a chapter when you finish studying and revising it. You can rename any chapter by editing its title.</p><div id="subjects"></div></div>
+</section>
+<section id="papers">
+<div class="card"><h2>Model papers & previous-year questions</h2><p class="muted">Add a paper name and its link (if you have one), then track your practice.</p>
+<div class="row"><select id="kind"><option>Model Paper</option><option>Previous-Year Question Paper (PYQ)</option><option>Chapter-wise PYQ</option></select><input id="paperName" type="text" placeholder="e.g. Science Model Paper 1"></div>
+<div class="row" style="margin-top:8px"><input id="paperUrl" type="url" placeholder="Paste paper link (optional)"><button class="btn primary" id="addPaper">Add</button></div>
+<div id="paperList" style="margin-top:12px"></div>
+</div>
+</section>
+<section id="routine">
+<div class="grid">
+<div class="card"><h2>School-day study slots</h2><table><tr><th>Time</th><th>Task</th></tr><tr><td>5:30–6:30 AM</td><td>Chapter 1 / revision</td></tr><tr><td>8:45–9:45 PM</td><td>Chapter 2 / questions</td></tr></table></div>
+<div class="card"><h2>Sunday plan</h2><table><tr><th>Session</th><th>Task</th></tr><tr><td>Block 1</td><td>Chapter 1</td></tr><tr><td>Block 2</td><td>Chapter 2</td></tr><tr><td>Block 3</td><td>Chapter 3</td></tr><tr><td>Block 4</td><td>Chapter 4 + weekly revision</td></tr></table></div>
+</div>
+<p class="muted">Adjust the slots if you need rest or have tuition. Consistency matters more than rushing.</p>
+</section>
+</main>
+<footer>Made for your study mission • You can edit chapter titles and add your own paper links.</footer>
+<script>
+const subjects=[["Maths",13],["Science",13],["Hindi",20],["Kannada",20],["SSC",33],["English",23],["To add (10 chapters)",10]];
+const key="studyMission70_v1";
+let state={checks:{},names:{},papers:[]};
+try{state={...state,...JSON.parse(localStorage.getItem(key)||"{}")}}catch(e){}
+function save(){localStorage.setItem(key,JSON.stringify(state));renderProgress()}
+function renderProgress(){let total=132,done=Object.values(state.checks).filter(Boolean).length;document.getElementById("doneCount").textContent=done+" / "+total;document.getElementById("percent").textContent=Math.round(done/total*100)+"%";document.getElementById("remaining").textContent=(total-done)+" remaining";document.getElementById("bar").style.width=(done/total*100)+"%"}
+function renderSubjects(){let root=document.getElementById("subjects");root.innerHTML="";subjects.forEach(([subject,count],si)=>{let box=document.createElement("div");box.className="subject";let head=document.createElement("div");head.className="subject-head";let title=document.createElement("b");title.textContent=subject;let countText=document.createElement("small");countText.className="muted";countText.textContent=count+" chapters";head.append(title,countText);box.append(head);let list=document.createElement("div");list.className="chapter-list";for(let i=1;i<=count;i++){let id=si+"-"+i;let label=document.createElement("label");label.className="chapter";let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!state.checks[id];cb.addEventListener("change",()=>{state.checks[id]=cb.checked;save()});let input=document.createElement("input");input.type="text";input.value=state.names[id]||("Chapter "+i);input.setAttribute("aria-label",subject+" chapter "+i+" name");input.style.cssText="border:0;background:transparent;padding:0;font-size:13px;min-width:0";input.addEventListener("change",()=>{state.names[id]=input.value;save()});label.append(cb,input);list.append(label)}box.append(list);root.append(box)})}
+function renderPapers(){let root=document.getElementById("paperList");root.innerHTML="";state.papers.forEach((p,i)=>{let box=document.createElement("div");box.className="resource";let top=document.createElement("div");top.className="row";let info=document.createElement("div");let b=document.createElement("b");b.textContent=p.name;let small=document.createElement("small");small.textContent=p.kind;info.append(b,document.createElement("br"),small);let select=document.createElement("select");["Not started","Practised","Reviewed"].forEach(s=>{let o=document.createElement("option");o.textContent=s;select.append(o)});select.value=p.status;select.addEventListener("change",()=>{state.papers[i].status=select.value;save()});let del=document.createElement("button");del.className="btn";del.textContent="Remove";del.addEventListener("click",()=>{state.papers.splice(i,1);save();renderPapers()});top.append(info,select,del);box.append(top);if(p.url){let a=document.createElement("a");a.href=p.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open paper link";box.append(a)}root.append(box)})}
+document.querySelectorAll("nav button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll("section").forEach(s=>s.classList.toggle("active",s.id===btn.dataset.tab))}));
+document.getElementById("addPaper").addEventListener("click",()=>{let name=document.getElementById("paperName").value.trim();if(!name)return;let url=document.getElementById("paperUrl").value.trim();state.papers.push({kind:document.getElementById("kind").value,name,url,status:"Not started"});document.getElementById("paperName").value="";document.getElementById("paperUrl").value="";save();renderPapers()});
+renderSubjects();renderPapers();renderProgress();
+</script>
+</body></html>
